@@ -2,6 +2,8 @@
 
 **Effective Date:** 2026-05-12
 
+**Last Updated:** December 2026
+
 This Privacy Policy explains how the "Timestamp Injector for ChatGPT" browser extension handles your information.
 
 ## Data Collection and Usage
@@ -26,6 +28,12 @@ Timestamp Injector for ChatGPT は、日時の表示に必要な情報をブラ�
 Support pages have their own privacy policies. Information you submit there is separate from the extension. The extension never sends support messages automatically.
 
 リンク先にはそれぞれのプライバシーポリシーが適用されます。問い合わせは利用者が自分で送信するもので、拡張機能による自動送信はありません。
+
+## Troubleshooting / 不具合の調査
+
+KUDs may use AI tools from OpenAI or Anthropic (United States) to investigate bugs. We limit the information we provide to what the investigation requires, such as the browser version, steps to reproduce the issue and error counts. We do not provide the body of support emails to these tools. The extension itself does not send data to these tools.
+
+KUDs は不具合の調査に OpenAI や Anthropic（米国）の AI ツールを使うことがあります。ツールに渡す情報は、ブラウザーのバージョン、再現手順、エラーの件数など、調査に必要な範囲に限ります。問い合わせメールの本文は渡しません。拡張機能自体がこれらのツールにデータを送ることはありません。
 
 ## Help and feedback / お問い合わせ
 
