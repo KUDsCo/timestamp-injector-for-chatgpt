@@ -87,7 +87,8 @@
         return matches.length === 1 ? matches[0] : null;
     }
 
-    const defaults = {enabled: true, textColor: '#888888', fontSize: '0.875rem', dateFormat: 'YYYY/MM/DD HH:mm:ss'};
+    const defaults = {enabled: true, textColor: '#888888', fontSize: '0.875rem',
+        fontFamily: 'inherit', italic: true, dateFormat: 'YYYY/MM/DD HH:mm:ss'};
     let settings = defaults;
     function updateSettings() {
         const value = document.body?.getAttribute('data-chatgpt-timestamp-settings');
@@ -130,7 +131,8 @@
             time.dateTime = date.toISOString();
             time.title = date.toLocaleString();
             Object.assign(time.style, {display: 'block', color: settings.textColor, fontSize: settings.fontSize,
-                fontStyle: 'italic', opacity: '0.8', textAlign: role === 'user' ? 'right' : 'left', marginTop: '4px'});
+                fontFamily: settings.fontFamily, fontStyle: settings.italic ? 'italic' : 'normal',
+                opacity: '0.8', textAlign: role === 'user' ? 'right' : 'left', marginTop: '4px'});
             if (!time.parentNode) host.appendChild(time);
             rendered.set(time, {record, role, settings});
         }

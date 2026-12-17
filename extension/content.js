@@ -3,6 +3,8 @@ let currentSettings = {
     enabled: true,
     textColor: '#888888',
     fontSize: '0.875rem',
+    fontFamily: 'inherit',
+    italic: true,
     dateFormat: 'YYYY/MM/DD HH:mm:ss'
 };
 
@@ -46,6 +48,8 @@ chrome.storage.onChanged.addListener((changes, namespace) => {
                 el.style.display = currentSettings.enabled ? 'block' : 'none';
                 el.style.color = currentSettings.textColor;
                 el.style.fontSize = currentSettings.fontSize;
+                el.style.fontFamily = currentSettings.fontFamily;
+                el.style.fontStyle = currentSettings.italic ? 'italic' : 'normal';
             });
         }
     }
