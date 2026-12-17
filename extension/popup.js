@@ -1,12 +1,27 @@
+const japanese = chrome.i18n.getUILanguage().split('-')[0] === 'ja';
+document.documentElement.lang = japanese ? 'ja' : 'en';
+for (const el of document.querySelectorAll('[data-i18n]')) {
+    el.textContent = chrome.i18n.getMessage(el.getAttribute('data-i18n'));
+}
+for (const el of document.querySelectorAll('[data-i18n-title]')) {
+    el.title = chrome.i18n.getMessage(el.getAttribute('data-i18n-title'));
+    el.setAttribute('aria-label', el.title);
+}
+
+document.getElementById('version').textContent = 'v' + chrome.runtime.getManifest().version;
+
 const DEFAULT_SETTINGS = {
     enabled: true,
     textColor: '#888888',
     fontSize: '0.875rem',
+    fontFamily: 'inherit',
+    italic: true,
     dateFormat: 'YYYY/MM/DD HH:mm:ss'
 };
 
 function updateUIState(enabled) {
     const panel = document.getElementById('settingsPanel');
+    panel.inert = !enabled;
     if (enabled) {
         panel.classList.remove('disabled-overlay');
     } else {
@@ -47,15 +62,17 @@ function updateColorActiveState(color) {
     }
 }
 
-// Load current settings
-chrome.storage.sync.get(DEFAULT_SETTINGS, (items) => {
+const selects = ['fontFamily', 'fontSize', 'dateFormat'];
+
+function showSettings(items) {
     document.getElementById('enableToggle').checked = items.enabled;
-    document.getElementById('fontSize').value = items.fontSize;
-    document.getElementById('dateFormat').value = items.dateFormat;
-    
+    document.getElementById('italic').checked = items.italic;
+    for (const key of selects) document.getElementById(key).value = items[key];
     updateColorActiveState(items.textColor);
     updateUIState(items.enabled);
-});
+}
+
+chrome.storage.sync.get(DEFAULT_SETTINGS, showSettings);
 
 // Helper to send real-time preview message to content script
 function sendPreviewMessage(type, value) {
@@ -101,25 +118,19 @@ document.querySelectorAll('.color-swatch').forEach(btn => {
     });
 });
 
-document.getElementById('fontSize').addEventListener('change', (e) => {
-    chrome.storage.sync.set({ fontSize: e.target.value });
+for (const key of selects) {
+    document.getElementById(key).addEventListener('change', (e) => {
+        chrome.storage.sync.set({ [key]: e.target.value });
+    });
+}
+
+document.getElementById('italic').addEventListener('change', (e) => {
+    chrome.storage.sync.set({ italic: e.target.checked });
 });
 
-document.getElementById('dateFormat').addEventListener('change', (e) => {
-    chrome.storage.sync.set({ dateFormat: e.target.value });
-});
-
-// Reset Button
 document.getElementById('resetBtn').addEventListener('click', () => {
     chrome.storage.sync.set(DEFAULT_SETTINGS, () => {
-        document.getElementById('enableToggle').checked = DEFAULT_SETTINGS.enabled;
-        document.getElementById('fontSize').value = DEFAULT_SETTINGS.fontSize;
-        document.getElementById('dateFormat').value = DEFAULT_SETTINGS.dateFormat;
-        
-        updateColorActiveState(DEFAULT_SETTINGS.textColor);
-        updateUIState(DEFAULT_SETTINGS.enabled);
-        
-        // Reset preview as well
+        showSettings(DEFAULT_SETTINGS);
         sendPreviewMessage('textColor', DEFAULT_SETTINGS.textColor);
     });
 });
